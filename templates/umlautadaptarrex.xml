@@ -38,6 +38,20 @@
   <License>MIT</License>
 
   <Changes>
+###1.5.2 - 2026-11-30
+A patch release: series with the year in their Sonarr title are renamed even when the release has no year, plus two fixes for music and audiobook libraries and the weekly dependency updates. One DB migration runs automatically on first start, nothing to configure.
+
+**Improvements**
+- Releases without a year are renamed for series and films that carry the year in their title, e.g. "Harbor.Lights.S02E07..." for "Harbor Lights (2025)". Sonarr expects the year in the title, and without a rewrite it matched such releases by id and blocked the automatic import. A new switch under Settings -> Renaming, "Also match without the year", is on by default, also on existing installations. A release with a different year is still refused. Thanks to Tom-Furrer for the report and the analysis (#162).
+
+**Fixes**
+- An album whose title is the start of the artist's name no longer takes over the artist's other releases. Before, an album "Vex" by "Vex Harbor" was found in every release of that artist, so any of them could be renamed to it. Audio releases are now looked up by artist and album together. Thanks to LuckyAid for the pull request and the fix (#160).
+- Author and title only match as whole words, so a short name is no longer found in the middle of an unrelated word ("Rage" in "Outrageous"). Thanks to LuckyAid for the pull request and the fix (#168).
+
+**Upgrade notes**
+- Nothing to do for the year switch: it is read on every search. The new audio lookup keys are built by the next sync: the quick sync within 10 minutes, or the next full sync if quick sync is off.
+- Prefer the old behaviour? Switch off "Also match without the year" under Settings -> Renaming.
+
 ###1.5.1 - 2026-11-01
 A patch release with a single fix for music and audiobook libraries. No DB migration, nothing to configure.
 
