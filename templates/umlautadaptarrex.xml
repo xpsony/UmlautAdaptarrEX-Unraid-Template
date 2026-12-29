@@ -38,6 +38,18 @@
   <License>MIT</License>
 
   <Changes>
+###1.7.0 - 2026-12-29
+A minor release: the live logs work behind an HTTPS reverse proxy without extra configuration, and Lidarr searches get their title variations again with indexers that use their own audio categories, plus the dependency updates. No DB migration, nothing to configure.
+
+**Improvements**
+- The live logs use the same address as the Web UI. Before, the Logs page connected to the API port, which fails behind Traefik, nginx or Caddy with HTTPS. One reverse-proxy route to the Web UI port (5007) is now enough. The proxy has to pass on the Host header and WebSocket upgrades: Traefik and Caddy do that by default, the README has an example for nginx. Thanks to MrMcDaddy for the report and to agebreakco-prog for the analysis (#187).
+
+**Fixes**
+- Lidarr searches get their title variations again when the indexer has its own audio categories. Prowlarr then sends the audiobook category 3130 along with the search, and UmlautAdaptarrEX looked for a book only. It now looks for the album when no book matches. Thanks to Tom-Furrer for the report, the analysis and the suggested fix (#183).
+
+**Upgrade notes**
+- Nothing to do. A separate reverse-proxy route for /ws/logs to the API port keeps working.
+
 ###1.6.0 - 2026-12-13
 A minor release: a search shows only the series or film you searched for, a client that gives up on a slow search no longer crashes the container, Unraid no longer reports an update every 2 days, plus the dependency updates. One DB migration runs automatically on first start, nothing to configure.
 
